@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "Exact input URL, unchanged"
+          },
+          "price": {
+            "type": ["number", "null"],
+            "description": "Current selling price as numeric decimal, or null if unknown"
+          },
+          "availability": {
+            "type": "string",
+            "enum": ["available", "not available"],
+            "description": "Whether the product can currently be purchased"
+          }
+        },
+        "required": ["url", "price", "availability"]
+      }
+    }
+  },
+  "required": ["results"]
+}
